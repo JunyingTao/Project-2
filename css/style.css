@@ -1,0 +1,2011 @@
+
+/* ========================================
+   1. GLOBAL STYLES
+======================================== */
+
+:root {
+    --primary-color: #F6C34A;
+    --text-color: #432C1A;
+    --background-color: #F7E7D6;
+    --surface-color: #FFFFFF;
+    --panel-color: #D0BFAC;
+    --border-color: #CDBDAA;
+
+    --heading-font: "Lisu Bosa", serif;
+    --body-font: "Inder", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: var(--body-font);
+    font-size: 24px;
+    line-height: 1.35;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--heading-font);
+    color: inherit;
+    margin: 0;
+}
+
+p {
+    margin: 0;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 4px;
+}
+
+/* Accessibility */
+
+.skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 9999;
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: #432C1A;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+
+/* ========================================
+   2. NAVIGATION
+======================================== */
+
+.site-header {
+    width: 100%;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.navbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 12px 28px 12px 48px;
+
+    gap: 20px;
+}
+
+.brand {
+    justify-self: start;
+
+    font-family: var(--heading-font);
+    font-size: 32px;
+    font-weight: 700;
+
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+}
+
+.desktop-nav a {
+    position: relative;
+    color: inherit;
+    font-size: 24px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.desktop-nav a.active::after,
+.desktop-nav a[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: -3px;
+
+    height: 3px;
+
+    background-color: var(--primary-color);
+}
+
+.desktop-nav a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--primary-color);
+    text-underline-offset: 5px;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    justify-self: end;
+
+    gap: 15px;
+    white-space: nowrap;
+}
+
+.saved-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 0;
+
+    border: none;
+    background: transparent;
+    color: inherit;
+
+    font-size: 24px;
+}
+
+.gold-star {
+    color: var(--primary-color);
+    font-size: 30px;
+    line-height: 1;
+}
+
+.nav-divider {
+    font-size: 26px;
+}
+
+/* Dark Mode Switch */
+
+.theme-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+
+    position: relative;
+
+    cursor: pointer;
+    font-size: 24px;
+}
+
+.theme-control input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.switch {
+    position: relative;
+
+    display: inline-block;
+
+    width: 46px;
+    height: 26px;
+
+    border: 1px solid currentColor;
+    border-radius: 30px;
+
+    background-color: transparent;
+
+    flex-shrink: 0;
+}
+
+.switch::before {
+    content: "";
+
+    position: absolute;
+    top: 1px;
+    left: 1px;
+
+    width: 22px;
+    height: 22px;
+
+    border-radius: 50%;
+    background-color: currentColor;
+
+    transition: transform 0.2s ease;
+}
+
+.theme-control input:checked + .switch::before {
+    transform: translateX(20px);
+}
+
+.theme-control input:focus-visible + .switch {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 4px;
+}
+
+/* Mobile Menu Button */
+
+.menu-button {
+    display: none;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    color: inherit;
+
+    font-size: 24px;
+}
+
+
+/* ========================================
+   3. MOBILE NAVIGATION
+======================================== */
+
+/* Homepage Bootstrap Offcanvas */
+
+.offcanvas {
+    position: fixed;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+
+    width: 300px;
+    max-width: 85%;
+
+    z-index: 1050;
+
+    visibility: hidden;
+    transform: translateX(100%);
+
+    background-color: var(--background-color);
+    color: var(--text-color);
+
+    transition: transform 0.3s ease;
+}
+
+.offcanvas.show,
+.offcanvas.showing {
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.offcanvas-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.offcanvas-body {
+    padding: 20px;
+}
+
+.mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.mobile-nav a {
+    color: inherit;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+/* Detail Page Mobile Dialog */
+
+.detail-mobile-menu {
+    position: fixed;
+    inset: 0 0 0 auto;
+
+    width: min(300px, 85vw);
+    max-width: 85vw;
+
+    height: 100dvh;
+    max-height: 100dvh;
+
+    margin: 0;
+    padding: 24px;
+
+    border: none;
+
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+.detail-mobile-menu:not([open]) {
+    display: none;
+}
+
+.detail-mobile-menu::backdrop {
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+.detail-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 24px;
+}
+
+.detail-menu-header h2 {
+    font-size: 26px;
+    margin: 0;
+}
+
+.detail-menu-header button {
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 30px;
+}
+
+@media (min-width: 768px) {
+
+    #mobileMenu {
+        display: none !important;
+    }
+
+    .menu-button {
+        display: none !important;
+    }
+}
+
+
+/* ========================================
+   4. HOMEPAGE HERO
+======================================== */
+
+.hero {
+    position: relative;
+
+    max-width: 1440px;
+    min-height: 355px;
+
+    margin: 0 auto;
+    padding: 32px 48px 24px;
+
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 {
+    font-family: var(--heading-font);
+    font-size: clamp(48px, 6.67vw, 96px);
+    font-weight: 500;
+    line-height: 1.02;
+}
+
+.hero p {
+    font-size: 24px;
+    margin: 18px 0 20px;
+}
+
+.explore-button {
+    display: inline-block;
+
+    padding: 10px 32px;
+
+    background-color: var(--primary-color);
+    color: #432C1A;
+
+    border-radius: 30px;
+
+    font-size: 24px;
+    text-decoration: none;
+}
+
+.explore-button:hover {
+    background-color: #E9B438;
+}
+
+.hero-image {
+    position: absolute;
+
+    right: 0;
+    bottom: 0;
+
+    width: 52%;
+    height: 100%;
+
+    object-fit: contain;
+
+    pointer-events: none;
+}
+
+
+/* ========================================
+   5. SEARCH AND CATEGORY FILTERS
+======================================== */
+
+.recipe-section {
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 0 48px;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    width: 100%;
+
+    padding: 8px 16px;
+
+    border: 1px solid var(--text-color);
+    border-radius: 22px;
+}
+
+.search-container svg {
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+}
+
+.search-container input {
+    width: 100%;
+    min-width: 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: var(--text-color);
+    font-size: 24px;
+}
+
+.search-container input::placeholder {
+    color: var(--text-color);
+    opacity: 0.65;
+}
+
+.search-container:focus-within {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.category-filters {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 24px;
+
+    margin: 24px 0 36px;
+}
+
+.filter-button {
+    width: 90%;
+
+    padding: 10px 12px;
+
+    border: 1px solid transparent;
+    border-radius: 30px;
+
+    background-color: var(--primary-color);
+    color: #432C1A;
+
+    font-size: 24px;
+    text-align: center;
+}
+
+.filter-button:hover {
+    background-color: #E9B438;
+}
+
+.filter-button.active,
+.filter-button[aria-pressed="true"] {
+    border-color: #432C1A;
+}
+
+.section-title {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+
+/* ========================================
+   6. HOMEPAGE RECIPE CARDS
+======================================== */
+
+.recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    column-gap: 48px;
+    row-gap: 44px;
+}
+
+.recipe-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-width: 0;
+
+    text-align: center;
+}
+
+.recipe-card > img,
+.recipe-card .recipe-image,
+.recipe-card .card-image {
+    width: 100%;
+    max-width: 354px;
+
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+
+    border-radius: 22px;
+
+    box-shadow: 0 4px 10px rgba(67, 44, 26, 0.12);
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 390px;
+
+    flex: 1;
+
+    padding-top: 14px;
+}
+
+.card-title-row,
+.card-heading,
+.recipe-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.recipe-card h3 {
+    font-size: clamp(20px, 2.22vw, 32px);
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.save-button {
+    flex-shrink: 0;
+
+    background: transparent;
+    border: none;
+
+    padding: 0;
+
+    color: var(--text-color);
+
+    font-size: 42px;
+    line-height: 1;
+}
+
+.save-button.saved,
+.save-button.active,
+.save-button[aria-pressed="true"] {
+    color: var(--primary-color);
+}
+
+.recipe-meta,
+.card-meta {
+    font-size: 24px;
+    margin-top: 6px;
+}
+
+.recipe-description,
+.card-description {
+    flex: 1;
+
+    font-size: 24px;
+
+    margin: 18px 0 12px;
+}
+
+.details-button,
+.detail-button,
+.details-link,
+.view-details {
+    display: inline-block;
+
+    padding: 4px 20px;
+
+    border: none;
+    border-radius: 30px;
+
+    background-color: var(--primary-color);
+    color: #432C1A;
+
+    font-size: 24px;
+    text-decoration: underline;
+}
+
+.details-button:hover,
+.detail-button:hover,
+.details-link:hover,
+.view-details:hover {
+    background-color: #E9B438;
+}
+
+#no-results {
+    text-align: center;
+    padding: 40px 16px;
+}
+
+
+/* ========================================
+   7. DETAIL PAGE
+======================================== */
+
+.detail-page {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.recipe-detail {
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 26px 28px 0 48px;
+
+    flex: 1;
+}
+
+/* Back to Home */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 14px;
+
+    font-size: 24px;
+
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.back-link span {
+    font-size: 34px;
+    line-height: 1;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Main Two-Column Layout */
+
+.detail-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.35fr)
+        minmax(0, 1fr);
+
+    gap: 56px;
+
+    align-items: start;
+}
+
+.detail-main {
+    min-width: 0;
+}
+
+/* Recipe Title */
+
+#detail-title {
+    font-family: var(--heading-font);
+
+    font-size: clamp(48px, 6.12vw, 88px);
+    font-weight: 500;
+    line-height: 1.05;
+
+    margin: 0 0 12px;
+
+    overflow-wrap: break-word;
+}
+
+/* Recipe Description */
+
+.detail-description {
+    font-family: var(--body-font);
+
+    font-size: 24px;
+    line-height: 1.35;
+
+    margin-bottom: 36px;
+}
+
+/* Recipe Image */
+
+.detail-image {
+    display: block;
+
+    width: 100%;
+    max-width: 682px;
+
+    height: auto;
+    aspect-ratio: 3 / 2;
+
+    object-fit: cover;
+
+    border-radius: 20px;
+}
+
+/* Right Sidebar */
+
+.detail-sidebar {
+    display: flex;
+    flex-direction: column;
+
+    gap: 26px;
+
+    min-width: 0;
+
+    padding-top: 12px;
+}
+
+/* Information Panels */
+
+.detail-panel {
+    background-color: var(--panel-color);
+
+    border-radius: 20px;
+
+    padding: 16px 40px 18px;
+}
+
+.detail-page h2 {
+    font-family: var(--heading-font);
+
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.15;
+
+    margin: 0 0 14px;
+}
+
+.detail-panel ul {
+    font-family: var(--body-font);
+
+    font-size: 24px;
+    line-height: 1.25;
+
+    margin: 0;
+
+    padding-left: 36px;
+}
+
+/* Ingredients */
+
+.ingredients-panel {
+    padding-top: 22px;
+    padding-bottom: 24px;
+}
+
+.ingredients-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+
+    column-gap: 30px;
+}
+
+.ingredients-grid li {
+    overflow-wrap: break-word;
+}
+
+
+/* ========================================
+   8. FAQ ACCORDION
+======================================== */
+
+.detail-faq h2 {
+    margin-bottom: 14px;
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 118px;
+
+    border: 1px solid var(--text-color);
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.faq-item {
+    color: var(--text-color);
+}
+
+.faq-item + .faq-item {
+    border-top: 1px solid var(--border-color);
+}
+
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 14px 20px;
+
+    font-family: var(--body-font);
+    font-size: 22px;
+
+    cursor: pointer;
+
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "";
+
+    width: 10px;
+    height: 10px;
+
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+
+    transform: rotate(45deg);
+
+    flex-shrink: 0;
+
+    transition: transform 0.2s ease;
+}
+
+.faq-item[open] summary::after {
+    transform: rotate(225deg);
+}
+
+.faq-item p {
+    font-family: var(--body-font);
+
+    font-size: 20px;
+    line-height: 1.4;
+
+    padding: 0 20px 16px;
+
+    margin: 0;
+}
+
+
+/* ========================================
+   9. OVERVIEW AND READ MORE
+======================================== */
+
+.detail-overview {
+    margin-top: 36px;
+}
+
+.detail-overview h2 {
+    margin-bottom: 4px;
+}
+
+.detail-overview p {
+    font-family: var(--body-font);
+
+    font-size: 24px;
+    line-height: 1.3;
+
+    margin: 0;
+}
+
+.read-more-row {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 24px;
+
+    padding-right: 8.7%;
+}
+
+.read-more-button {
+    min-width: 177px;
+
+    padding: 5px 24px;
+
+    border: none;
+    border-radius: 30px;
+
+    background-color: var(--primary-color);
+    color: #432C1A;
+
+    font-family: var(--body-font);
+
+    font-size: 24px;
+    line-height: 1.3;
+
+    text-decoration: underline;
+
+    transition: background-color 0.2s ease;
+}
+
+.read-more-button:hover {
+    background-color: #E9B438;
+}
+
+#detail-error {
+    padding: 40px 0;
+}
+
+#detail-error h1 {
+    margin-bottom: 16px;
+}
+
+
+/* ========================================
+   10. FOOTER
+======================================== */
+
+.site-footer {
+    padding: 100px 16px 24px;
+
+    text-align: center;
+
+    font-family: var(--body-font);
+    font-size: 24px;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+.detail-page .site-footer {
+    padding: 42px 16px 32px;
+}
+
+
+/* ========================================
+   11. DARK MODE
+======================================== */
+
+html[data-bs-theme="dark"],
+body.dark-mode {
+    --background-color: #211A15;
+    --text-color: #F7E7D6;
+    --surface-color: #35291F;
+    --panel-color: #44362B;
+    --border-color: #655346;
+
+    color-scheme: dark;
+}
+
+body.dark-mode,
+html[data-bs-theme="dark"] body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+
+/* ========================================
+   12. TABLET RESPONSIVE DESIGN
+======================================== */
+
+@media (min-width: 768px) and (max-width: 1199px) {
+
+    body {
+        font-size: 18px;
+    }
+
+    /* Navigation */
+
+    .navbar {
+        padding: 12px 24px;
+        gap: 12px;
+    }
+
+    .brand {
+        font-size: 26px;
+    }
+
+    .desktop-nav {
+        gap: 24px;
+    }
+
+    .desktop-nav a,
+    .saved-button,
+    .theme-control {
+        font-size: 16px;
+    }
+
+    .nav-actions {
+        gap: 10px;
+    }
+
+    .theme-control {
+        gap: 8px;
+    }
+
+    .gold-star {
+        font-size: 22px;
+    }
+
+    .nav-divider {
+        font-size: 18px;
+    }
+
+    /* Hero */
+
+    .hero {
+        min-height: 280px;
+        padding: 24px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+    .explore-button {
+        font-size: 18px;
+    }
+
+    /* Catalogue */
+
+    .recipe-section {
+        padding: 0 24px;
+    }
+
+    .recipe-grid {
+        gap: 32px;
+    }
+
+    .category-filters {
+        gap: 12px;
+    }
+
+    .filter-button {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    .search-container input,
+    .recipe-meta,
+    .card-meta,
+    .recipe-description,
+    .card-description,
+    .details-button,
+    .detail-button,
+    .details-link,
+    .view-details {
+        font-size: 16px;
+    }
+
+    .save-button {
+        font-size: 32px;
+    }
+
+    /* Detail Page */
+
+    .recipe-detail {
+        padding: 24px;
+    }
+
+    .detail-layout {
+        grid-template-columns:
+            minmax(0, 1.2fr)
+            minmax(0, 1fr);
+
+        gap: 28px;
+    }
+
+    #detail-title {
+        font-size: 56px;
+    }
+
+    .detail-description {
+        margin-bottom: 24px;
+    }
+
+    .detail-description,
+    .detail-panel ul,
+    .detail-overview p,
+    .back-link {
+        font-size: 18px;
+    }
+
+    .detail-page h2 {
+        font-size: 26px;
+    }
+
+    .detail-panel {
+        padding: 20px;
+    }
+
+    .detail-panel ul {
+        padding-left: 22px;
+    }
+
+    .detail-sidebar {
+        gap: 20px;
+    }
+
+    .ingredients-grid {
+        column-gap: 18px;
+    }
+
+    .faq-list {
+        min-height: 90px;
+    }
+
+    .faq-item summary {
+        font-size: 17px;
+    }
+
+    .faq-item p {
+        font-size: 16px;
+    }
+
+    .read-more-button {
+        font-size: 18px;
+        min-width: 140px;
+    }
+
+    .site-footer {
+        font-size: 18px;
+    }
+}
+
+
+/* ========================================
+   13. MOBILE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 767px) {
+
+    body {
+        font-size: 14px;
+    }
+
+    /* Navigation */
+
+    .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        padding: 6px 12px;
+
+        gap: 8px;
+    }
+
+    .brand {
+        font-size: 20px;
+    }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .nav-actions {
+        gap: 7px;
+    }
+
+    .saved-button,
+    .theme-control {
+        font-size: 14px;
+    }
+
+    .gold-star {
+        font-size: 18px;
+    }
+
+    .nav-divider {
+        font-size: 14px;
+    }
+
+    .theme-control {
+        gap: 5px;
+    }
+
+    .switch {
+        width: 24px;
+        height: 13px;
+    }
+
+    .switch::before {
+        width: 9px;
+        height: 9px;
+    }
+
+    .theme-control input:checked + .switch::before {
+        transform: translateX(11px);
+    }
+
+    .menu-button {
+        display: block;
+        font-size: 20px;
+    }
+
+    /* Hero */
+
+    .hero {
+        min-height: 150px;
+        padding: 4px 12px 0;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        max-width: 180px;
+
+        font-size: 14px;
+
+        margin: 6px 0;
+    }
+
+    .hero-image {
+        width: 61%;
+        height: 100%;
+    }
+
+    .explore-button {
+        display: none;
+    }
+
+    /* Search */
+
+    .recipe-section {
+        padding: 0 14px;
+    }
+
+    .search-container {
+        padding: 5px 9px;
+        gap: 8px;
+    }
+
+    .search-container svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .search-container input {
+        font-size: 14px;
+    }
+
+    /* Categories */
+
+    .category-filters {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+        gap: 10px 20px;
+
+        margin: 10px 0 14px;
+    }
+
+    .filter-button {
+        width: 100%;
+
+        padding: 5px 4px;
+
+        font-size: 13px;
+    }
+
+    .section-title {
+        font-size: 20px;
+        margin-bottom: 8px;
+    }
+
+    /* Recipe Cards */
+
+    .recipe-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .recipe-card {
+        display: grid;
+
+        grid-template-columns: 40% minmax(0, 1fr);
+
+        align-items: start;
+
+        gap: 6px;
+
+        padding: 10px 0;
+
+        border-bottom: 1px solid var(--border-color);
+
+        text-align: left;
+    }
+
+    .recipe-card > img,
+    .recipe-card .recipe-image,
+    .recipe-card .card-image {
+        width: 100%;
+
+        border-radius: 20px;
+
+        margin-top: 4px;
+    }
+
+    .card-content {
+        align-items: flex-start;
+
+        padding: 0;
+    }
+
+    .card-title-row,
+    .card-heading,
+    .recipe-title-row {
+        justify-content: flex-start;
+        gap: 5px;
+    }
+
+    .recipe-card h3 {
+        font-size: 16px;
+    }
+
+    .save-button {
+        font-size: 25px;
+    }
+
+    .recipe-meta,
+    .card-meta {
+        font-size: 13px;
+        margin-top: 3px;
+    }
+
+    .recipe-description,
+    .card-description {
+        font-size: 14px;
+        margin: 7px 0 8px;
+    }
+
+    .details-button,
+    .detail-button,
+    .details-link,
+    .view-details {
+        font-size: 14px;
+        padding: 3px 14px;
+    }
+
+    /* Detail Page */
+
+    .recipe-detail {
+        padding: 16px 14px 0;
+    }
+
+    .back-link {
+        font-size: 14px;
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+
+    .back-link span {
+        font-size: 24px;
+    }
+
+    .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    #detail-title {
+        font-size: 36px;
+        line-height: 1.1;
+
+        margin-bottom: 8px;
+    }
+
+    .detail-description {
+        font-size: 14px;
+        margin-bottom: 16px;
+    }
+
+    .detail-image {
+        width: 100%;
+        max-width: none;
+
+        border-radius: 18px;
+    }
+
+    .detail-sidebar {
+        gap: 16px;
+        padding-top: 0;
+    }
+
+    .detail-panel {
+        padding: 16px 20px;
+
+        border-radius: 16px;
+    }
+
+    .detail-page h2 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .detail-panel ul {
+        font-size: 16px;
+        line-height: 1.5;
+
+        padding-left: 22px;
+    }
+
+    .ingredients-grid {
+        column-gap: 20px;
+    }
+
+    /* FAQ */
+
+    .faq-list {
+        min-height: 80px;
+        border-radius: 14px;
+    }
+
+    .faq-item summary {
+        font-size: 15px;
+        padding: 12px 14px;
+    }
+
+    .faq-item p {
+        font-size: 14px;
+        padding: 0 14px 14px;
+    }
+
+    /* Overview */
+
+    .detail-overview {
+        margin-top: 22px;
+    }
+
+    .detail-overview p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .read-more-row {
+        padding-right: 0;
+        margin-top: 16px;
+    }
+
+    .read-more-button {
+        font-size: 14px;
+
+        min-width: 110px;
+
+        padding: 7px 18px;
+    }
+
+    /* Footer */
+
+    .site-footer {
+        font-size: 14px;
+        padding: 52px 10px 14px;
+    }
+
+    .detail-page .site-footer {
+        padding: 36px 12px 18px;
+    }
+}
+
+
+/* ========================================
+   14. EXTRA SMALL SCREENS
+======================================== */
+
+@media (max-width: 359px) {
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .nav-actions {
+        margin-left: auto;
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .saved-button,
+    .theme-control {
+        font-size: 12px;
+    }
+
+    .category-filters {
+        gap: 8px;
+    }
+
+    .filter-button {
+        font-size: 12px;
+    }
+
+    .ingredients-grid {
+        column-gap: 12px;
+    }
+}
+
+
+/* ========================================
+   15. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}
+
+
+/* ========================================
+   16. CONTACT PAGE
+======================================== */
+
+.contact-page {
+    --contact-form-bg: #ECECEC;
+    --contact-input-bg: #EEE5CE;
+    --contact-input-border: #FFBA29;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Main Container */
+
+.contact-main {
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 26px 48px 0;
+
+    flex: 1;
+}
+
+
+/* Back to Home */
+
+.contact-page .back-link {
+    margin-bottom: 24px;
+}
+
+
+/* Contact Title */
+
+.contact-intro h1 {
+    font-family: "Lisu Bosa", serif;
+
+    font-size: clamp(48px, 6.12vw, 88px);
+    font-weight: 500;
+    line-height: 1.1;
+
+    color: var(--text-color);
+
+    margin: 0 0 20px;
+}
+
+
+/* Introduction */
+
+.contact-intro p {
+    font-family: "Inder", sans-serif;
+
+    font-size: 24px;
+    line-height: 1.4;
+
+    color: var(--text-color);
+
+    margin: 0 0 20px;
+}
+
+
+/* Contact Form Background */
+
+.contact-form-section {
+    width: 100%;
+    max-width: 1287px;
+
+    background-color: var(--contact-form-bg);
+
+    border-radius: 20px;
+
+    padding: 26px 32px 28px;
+}
+
+
+/* Form Layout */
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+
+/* Individual Form Fields */
+
+.contact-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    width: 100%;
+    max-width: 1129px;
+}
+
+
+/* Form Labels */
+
+.contact-field label {
+    font-family: "Lisu Bosa", serif;
+
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.1;
+
+    color: var(--text-color);
+}
+
+
+/* Input Fields */
+
+.contact-form .contact-input {
+    display: block;
+
+    width: 100%;
+    min-height: 65px;
+
+    padding: 14px 16px;
+
+    border: 1px solid var(--contact-input-border);
+    border-radius: 20px;
+
+    background-color: var(--contact-input-bg);
+    color: var(--text-color);
+
+    font-family: "Inder", sans-serif;
+    font-size: 24px;
+    line-height: 1.4;
+
+    box-shadow: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* Placeholder Text */
+
+.contact-form .contact-input::placeholder {
+    color: var(--text-color);
+    opacity: 0.9;
+}
+
+
+/* Input Focus */
+
+.contact-form .contact-input:focus {
+    background-color: var(--contact-input-bg);
+    color: var(--text-color);
+
+    border-color: var(--contact-input-border);
+
+    outline: 2px solid var(--contact-input-border);
+    outline-offset: 2px;
+
+    box-shadow: none;
+}
+
+
+/* Message Textarea */
+
+.contact-form textarea.contact-input {
+    min-height: 118px;
+
+    resize: vertical;
+}
+
+
+/* Submit Button Container */
+
+.contact-submit-row {
+    display: flex;
+    justify-content: flex-end;
+
+    width: 100%;
+    max-width: 1129px;
+
+    margin-top: 4px;
+}
+
+
+/* Send Message Button */
+
+.contact-submit-button {
+    display: inline-block;
+
+    min-width: 220px;
+
+    padding: 8px 26px;
+
+    background-color: #F6C34A;
+    color: #432C1A;
+
+    border: none;
+    border-radius: 30px;
+
+    font-family: "Inder", sans-serif;
+    font-size: 24px;
+    line-height: 1.3;
+
+    text-decoration: underline;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+
+.contact-submit-button:hover {
+    background-color: #E9B438;
+}
+
+
+/* Form Feedback */
+
+.contact-feedback {
+    font-family: "Inder", sans-serif;
+
+    font-size: 18px;
+    line-height: 1.4;
+
+    margin: 0;
+}
+
+
+.contact-feedback:empty {
+    display: none;
+}
+
+
+.contact-feedback.success {
+    color: #35633D;
+}
+
+
+.contact-feedback.error {
+    color: #A31818;
+}
+
+
+/* Footer */
+
+.contact-page .site-footer {
+    padding: 32px 16px 32px;
+
+    text-align: center;
+}
+
+
+/* ========================================
+   17. CONTACT DARK MODE
+======================================== */
+
+body.dark-mode.contact-page,
+html[data-bs-theme="dark"] .contact-page {
+
+    --contact-form-bg: #35291F;
+    --contact-input-bg: #44362B;
+    --contact-input-border: #F6C34A;
+}
+
+
+body.dark-mode .contact-feedback.success {
+    color: #A8D5A2;
+}
+
+
+body.dark-mode .contact-feedback.error {
+    color: #FFAAAA;
+}
+
+
+/* ========================================
+   18. CONTACT TABLET
+======================================== */
+
+@media (min-width: 768px) and (max-width: 1199px) {
+
+    .contact-main {
+        padding: 24px;
+    }
+
+    .contact-intro h1 {
+        font-size: 64px;
+    }
+
+    .contact-intro p {
+        font-size: 18px;
+    }
+
+    .contact-form-section {
+        padding: 24px;
+    }
+
+    .contact-field label {
+        font-size: 26px;
+    }
+
+    .contact-form .contact-input {
+        font-size: 18px;
+
+        min-height: 52px;
+
+        border-radius: 16px;
+    }
+
+    .contact-submit-button {
+        font-size: 18px;
+
+        min-width: 180px;
+    }
+
+    .contact-feedback {
+        font-size: 16px;
+    }
+}
+
+
+/* ========================================
+   19. CONTACT MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+
+    .contact-main {
+        padding: 16px 14px 0;
+    }
+
+    .contact-page .back-link {
+        margin-bottom: 16px;
+    }
+
+    .contact-intro h1 {
+        font-size: 40px;
+
+        margin-bottom: 12px;
+    }
+
+    .contact-intro p {
+        font-size: 14px;
+        line-height: 1.5;
+
+        margin-bottom: 20px;
+    }
+
+    .contact-form-section {
+        padding: 18px 16px;
+
+        border-radius: 16px;
+    }
+
+    .contact-form {
+        gap: 16px;
+    }
+
+    .contact-field {
+        gap: 8px;
+    }
+
+    .contact-field label {
+        font-size: 22px;
+    }
+
+    .contact-form .contact-input {
+        min-height: 44px;
+
+        padding: 10px 12px;
+
+        font-size: 16px;
+
+        border-radius: 14px;
+    }
+
+    .contact-form textarea.contact-input {
+        min-height: 120px;
+    }
+
+    .contact-submit-row {
+        justify-content: center;
+
+        margin-top: 4px;
+    }
+
+    .contact-submit-button {
+        width: 100%;
+
+        min-width: 0;
+
+        font-size: 16px;
+
+        padding: 10px 20px;
+    }
+
+    .contact-feedback {
+        font-size: 14px;
+    }
+
+    .contact-page .site-footer {
+        padding: 32px 12px 18px;
+
+        font-size: 14px;
+    }
+}

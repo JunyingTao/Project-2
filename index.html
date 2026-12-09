@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Book | Home</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inder&family=Lisu+Bosa:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a class="brand" href="index.html">
+                Recipe Book
+            </a>
+
+            <div class="desktop-nav">
+                <a class="active" href="index.html" aria-current="page">Home</a>
+                <a href="#recipes">Recipes</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+
+                <button id="saved-filter" class="saved-button"
+                    type="button" aria-pressed="false">
+                    <span class="gold-star" aria-hidden="true">★</span>
+                    Saved: <span id="saved-count" aria-live="polite">0</span>
+                </button>
+
+                <span class="nav-divider" aria-hidden="true">|</span>
+
+                <label class="theme-control">
+                    Dark Mode
+                    <input type="checkbox" id="dark-mode-toggle" role="switch">
+                    <span class="switch" aria-hidden="true"></span>
+                </label>
+
+                <button class="menu-button"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#mobileMenu"
+                    aria-controls="mobileMenu"
+                    aria-label="Open navigation menu">
+                    ☰
+                </button>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="offcanvas offcanvas-end"
+        tabindex="-1"
+        id="mobileMenu"
+        aria-labelledby="mobileMenuLabel">
+
+        <div class="offcanvas-header">
+            <h2 id="mobileMenuLabel">Recipe Book</h2>
+            <button type="button" class="btn-close"
+                data-bs-dismiss="offcanvas"
+                aria-label="Close menu"></button>
+        </div>
+
+        <div class="offcanvas-body mobile-nav">
+            <a href="index.html">Home</a>
+            <a href="#recipes" id="mobile-recipes-link">Recipes</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </div>
+
+    <main id="main-content">
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-content">
+                <h1>Discover<br>Delicious Recipes</h1>
+
+                <p>Simple, seasonal recipes for everyday cooking.</p>
+
+                <a href="#recipes" class="explore-button">
+                    Explore Recipes <span aria-hidden="true">→</span>
+                </a>
+            </div>
+
+            <img class="hero-image"
+                src="images/hero.png"
+                alt="Spaghetti with cherry tomatoes, basil and Parmesan cheese">
+
+        </section>
+
+        <!-- Recipe Catalogue -->
+        <section id="recipes" class="recipe-section">
+
+            <!-- Search -->
+            <div class="search-container">
+
+                <svg class="search-icon" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor"
+                    stroke-width="1.7" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="7.5"></circle>
+                    <path d="M16 16L22 22"></path>
+                </svg>
+
+                <input type="search"
+                    id="recipe-search"
+                    aria-label="Search recipes"
+                    placeholder="Search recipes (e.g. pasta, salad, dessert...)">
+
+            </div>
+
+            <!-- Category Filters -->
+            <div class="category-filters" aria-label="Recipe categories">
+
+                <button type="button" class="filter-button active"
+                    data-category="All Recipes" aria-pressed="true">
+                    All Recipes
+                </button>
+
+                <button type="button" class="filter-button"
+                    data-category="Main Dish" aria-pressed="false">
+                    Main Dish
+                </button>
+
+                <button type="button" class="filter-button"
+                    data-category="Vegetarian" aria-pressed="false">
+                    Vegetarian
+                </button>
+
+                <button type="button" class="filter-button"
+                    data-category="Quick & Easy" aria-pressed="false">
+                    Quick &amp; Easy
+                </button>
+
+                <button type="button" class="filter-button"
+                    data-category="Dessert" aria-pressed="false">
+                    Dessert
+                </button>
+
+                <button type="button" class="filter-button"
+                    data-category="Soup" aria-pressed="false">
+                    Soup
+                </button>
+
+            </div>
+
+            <h2 class="section-title" id="recipe-heading">
+                Featured Recipes
+            </h2>
+
+            <!-- Cards generated by JavaScript -->
+            <div class="recipe-grid" id="recipe-grid"></div>
+
+            <p id="no-results" role="status" hidden>
+                No recipes found. Try another search or category.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>© 2026 Recipe Book. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>

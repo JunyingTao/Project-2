@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recipe Details | Recipe Book</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inder&family=Lisu+Bosa:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="detail-page">
+
+    <a class="skip-link" href="#main-content">
+        Skip to content
+    </a>
+
+    <!-- Navigation -->
+    <header class="site-header">
+
+        <nav class="navbar" aria-label="Main navigation">
+
+            <a class="brand" href="index.html">
+                Recipe Book
+            </a>
+
+            <div class="desktop-nav">
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="index.html#recipes"
+                   class="active"
+                   aria-current="true">
+                    Recipes
+                </a>
+
+                <a href="contact.html">
+                    Contact
+                </a>
+
+            </div>
+
+            <div class="nav-actions">
+
+                <button type="button"
+                        id="saved-filter"
+                        class="saved-button">
+
+                    <span class="gold-star" aria-hidden="true">
+                        ★
+                    </span>
+
+                    Saved: <span id="saved-count">0</span>
+
+                </button>
+
+                <span class="nav-divider" aria-hidden="true">
+                    |
+                </span>
+
+                <label class="theme-control">
+
+                    <span>Dark Mode</span>
+
+                    <input type="checkbox"
+                           id="dark-mode-toggle"
+                           aria-label="Dark mode">
+
+                    <span class="switch" aria-hidden="true"></span>
+
+                </label>
+
+                <button type="button"
+                        class="menu-button"
+                        id="detail-menu-open"
+                        aria-label="Open navigation menu"
+                        aria-controls="detail-mobile-menu"
+                        aria-expanded="false">
+
+                    ☰
+
+                </button>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- Mobile Navigation -->
+    <dialog id="detail-mobile-menu"
+            class="detail-mobile-menu"
+            aria-labelledby="detail-menu-title">
+
+        <div class="detail-menu-header">
+
+            <h2 id="detail-menu-title">Recipe Book</h2>
+
+            <button type="button"
+                    id="detail-menu-close"
+                    aria-label="Close navigation menu">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+
+            <a href="index.html">Home</a>
+
+            <a href="index.html#recipes">Recipes</a>
+
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+    </dialog>
+
+    <!-- Main Content -->
+    <main id="main-content" class="recipe-detail">
+
+        <!-- Back to Home -->
+        <a href="index.html" class="back-link">
+
+            <span aria-hidden="true">←</span>
+
+            Back to Home
+
+        </a>
+
+        <!-- Error Message -->
+        <section id="detail-error" hidden>
+
+            <h1>Recipe Not Found</h1>
+
+            <p>
+                Please return to the homepage and select a recipe.
+            </p>
+
+        </section>
+
+        <!-- Recipe Content -->
+        <div id="detail-content" hidden>
+
+            <div class="detail-layout">
+
+                <!-- Left Column -->
+                <section class="detail-main">
+
+                    <h1 id="detail-title"></h1>
+
+                    <p id="detail-description"
+                       class="detail-description">
+                    </p>
+
+                    <img id="detail-image"
+                         class="detail-image"
+                         width="682"
+                         height="455"
+                         alt="">
+
+                </section>
+
+                <!-- Right Column -->
+                <aside class="detail-sidebar">
+
+                    <!-- Recipe Information -->
+                    <section class="detail-panel information-panel">
+
+                        <h2>Recipe Information</h2>
+
+                        <ul id="detail-information"></ul>
+
+                    </section>
+
+                    <!-- Ingredients -->
+                    <section class="detail-panel ingredients-panel">
+
+                        <h2>Ingredients</h2>
+
+                        <ul id="detail-ingredients"
+                            class="ingredients-grid">
+                        </ul>
+
+                    </section>
+
+                    <!-- FAQ -->
+                    <section class="detail-faq">
+
+                        <h2>FAQ</h2>
+
+                        <div id="detail-faq-list"
+                             class="faq-list">
+                        </div>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
+            <!-- Overview -->
+            <section class="detail-overview">
+
+                <h2>Overview</h2>
+
+                <p id="detail-overview"></p>
+
+                <!-- Additional Content -->
+                <p id="detail-read-more" hidden></p>
+
+                <!-- Read More Button -->
+                <div class="read-more-row">
+
+                    <button type="button"
+                            id="read-more-button"
+                            class="read-more-button"
+                            aria-expanded="false"
+                            aria-controls="detail-read-more">
+
+                        Read More
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+
+        <p>
+            © 2026 Recipe Book. All rights reserved.
+        </p>
+
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/detail.js"></script>
+
+</body>
+
+</html>
