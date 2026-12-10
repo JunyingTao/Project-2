@@ -6,7 +6,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    
     <title>Contact Us | Recipe Book</title>
+
+    <meta name="description" content="Contact Recipe Book to share your feedback, ask questions, or suggest new recipes.">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,7 +59,7 @@
 
                     <span class="gold-star" aria-hidden="true">★</span>
 
-                    Saved: <span id="saved-count">0</span>
+                    Saved: <span id="saved-count" aria-live="polite">0</span>
 
                 </button>
 
@@ -125,7 +128,7 @@
     </dialog>
 
     <!-- Main Content -->
-    <main id="main-content" class="contact-main">
+    <main id="main-content" class="contact-main" tabindex="-1">
 
         <!-- Back to Home -->
         <a href="index.html" class="back-link">
@@ -153,7 +156,12 @@
         <section class="contact-form-section"
                  aria-label="Contact form">
 
-            <form id="contact-form" class="contact-form">
+            <form id="contact-form" class="contact-form"
+                  aria-describedby="form-instructions">
+
+                <p id="form-instructions">
+                    Fields marked with * are required.
+                </p>
 
                 <!-- Name -->
                 <div class="contact-field">
