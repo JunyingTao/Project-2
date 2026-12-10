@@ -20,12 +20,10 @@ function initializeContactForm() {
     const messageInput =
         document.getElementById("contact-message");
 
-    if (!form) {
+    // Prevent whitespace-only input.
+    if (!form || !feedback || !nameInput || !emailInput || !messageInput) {
         return;
     }
-
-    // Prevent whitespace-only input.
-
     function validateFields() {
 
         nameInput.setCustomValidity(
