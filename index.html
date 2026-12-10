@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recipe Book | Home</title>
+    <meta name="description" content="Discover delicious recipes, explore different food categories, and save your favourite dishes with Recipe Book.">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,7 +86,7 @@
         </div>
     </div>
 
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
 
         <!-- Hero Section -->
         <section class="hero">
@@ -107,7 +108,7 @@
         </section>
 
         <!-- Recipe Catalogue -->
-        <section id="recipes" class="recipe-section">
+        <section id="recipes" class="recipe-section" aria-labelledby="recipe-heading">
 
             <!-- Search -->
             <div class="search-container">
@@ -127,7 +128,7 @@
             </div>
 
             <!-- Category Filters -->
-            <div class="category-filters" aria-label="Recipe categories">
+            <div class="category-filters" role="group" aria-label="Recipe categories">
 
                 <button type="button" class="filter-button active"
                     data-category="All Recipes" aria-pressed="true">
