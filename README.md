@@ -150,9 +150,9 @@ verified information.
 
 ## 8. Project Links
 
-- GitHub Repository: To be added
-- Live Website: To be added
-- Figma Design: To be added
+- GitHub Repository: [GitHub Repository](https://github.com/JunyingTao/Project-2)
+- Live Website: [Live Website](https://junyingtao.github.io/Project-2/)
+- Figma Design: [Figma Design](https://www.figma.com/design/7OerAcPJ2lQ3Ogp9GI4YJg/CCT360-Project2?node-id=0-1&t=mHBi1ICt2kCaWTR6-1)
 
 ## 9. Author
 
