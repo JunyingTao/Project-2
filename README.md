@@ -29,7 +29,8 @@ The website consists of three main HTML pages:
   time, difficulty, servings, overview, and FAQ.
 
 - contact.html: A contact page where users can enter their
-  personal information, select a topic, and write a message.
+  name, email, subject, and message, with form validation
+  and demonstration submission feedback.
 
 ## 3. List of Features
 
