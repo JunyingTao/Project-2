@@ -2009,3 +2009,64 @@ body.dark-mode .contact-feedback.error {
         font-size: 14px;
     }
 }
+/* ========================================
+   20. RESPONSIVE LAYOUT IMPROVEMENTS
+======================================== */
+
+@media (max-width: 767px) {
+
+    .nav-actions {
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+
+    .card-content {
+        min-width: 0;
+    }
+
+    .recipe-card h3 {
+        overflow-wrap: break-word;
+        min-width: 0;
+    }
+
+    .card-title-row,
+    .card-heading,
+    .recipe-title-row {
+        max-width: 100%;
+    }
+
+    .filter-button {
+        min-height: 36px;
+    }
+
+    .search-container input {
+        font-size: 16px;
+    }
+
+    .menu-button {
+        min-width: 28px;
+        min-height: 32px;
+    }
+
+    .recipe-description,
+    .card-description {
+        overflow-wrap: break-word;
+    }
+}
+
+@media (max-width: 359px) {
+
+    .ingredients-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        grid-auto-flow: row;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        max-width: 150px;
+    }
+}
