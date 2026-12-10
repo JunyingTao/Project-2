@@ -2090,3 +2090,19 @@ summary:focus-visible {
     outline: 3px solid var(--text-color);
     outline-offset: 4px;
 }
+
+/* ========================================
+   22. DARK MODE IMPROVEMENTS
+======================================== */
+
+html[data-bs-theme="dark"] .contact-feedback.success {
+    color: #A8D5A2;
+}
+
+html[data-bs-theme="dark"] .contact-feedback.error {
+    color: #FFAAAA;
+}
+
+html[data-bs-theme="dark"] .search-container input::placeholder {
+    opacity: 0.85;
+}
